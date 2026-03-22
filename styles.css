@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@500;700;800&display=swap');
+
+:root {
+  --bg: #f7f6f2;
+  --surface: #fffdfa;
+  --text: #20211f;
+  --muted: #5f625c;
+  --brand: #df5f2c;
+  --brand-strong: #bb3f10;
+  --border: #ddd7cb;
+  --shadow: 0 20px 45px rgba(51, 37, 29, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255, 196, 168, 0.45), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(255, 228, 174, 0.35), transparent 40%),
+    var(--bg);
+  min-height: 100vh;
+  padding-bottom: 3rem;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  padding: 1.1rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--surface);
+  background: linear-gradient(140deg, var(--brand), #ea834f);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  box-shadow: 0 12px 30px rgba(223, 95, 44, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+nav a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(223, 95, 44, 0.42);
+}
+
+main {
+  width: min(1150px, 92vw);
+  margin: 0 auto;
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  margin-bottom: 0.7rem;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-bottom: 2.2rem;
+  font-size: clamp(0.98rem, 1.6vw, 1.1rem);
+}
+
+.projects {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.project-link {
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  min-height: 120px;
+  padding: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  line-height: 1.4;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.project-link::after {
+  content: '';
+  position: absolute;
+  inset: auto -10% -110% -10%;
+  height: 65%;
+  background: linear-gradient(180deg, rgba(223, 95, 44, 0), rgba(223, 95, 44, 0.22));
+  transition: transform 0.3s ease;
+}
+
+.project-link:hover {
+  transform: translateY(-6px);
+  border-color: #efb195;
+}
+
+.project-link:hover::after {
+  transform: translateY(-24px);
+}

@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Space Grotesk', sans-serif;
+  color: #f8fafc;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(244, 114, 36, 0.34), transparent 30%),
+    linear-gradient(145deg, #09121f, #1f2937);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+nav {
+  width: 100%;
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: #fff;
+  background: #e15f2e;
+  border-radius: 999px;
+  padding: 0.55rem 1.3rem;
+  font-weight: 700;
+}
+
+#wrapper {
+  width: min(560px, 92vw);
+  margin-top: 3rem;
+  padding: 2rem 1.2rem;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(10, 15, 22, 0.7);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.36);
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+  margin-bottom: 1rem;
+}
+
+.instructions {
+  color: #cbd5e1;
+  margin-bottom: 0.35rem;
+}
+
+form {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.8rem;
+  justify-items: center;
+}
+
+form label {
+  font-weight: 600;
+}
+
+.guessfield {
+  width: min(280px, 80vw);
+  padding: 0.72rem;
+  border-radius: 10px;
+  border: 1px solid #64748b;
+  background: #0f172a;
+  color: #f8fafc;
+  text-align: center;
+}
+
+.guessSubmit {
+  background: linear-gradient(130deg, #f97316, #ef4444);
+  color: #fff;
+  padding: 0.65rem 1.5rem;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.resultParas {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  color: #e2e8f0;
+}
+
+.lowOrHi {
+  margin-top: 1rem;
+  font-weight: 700;
+  color: #fdba74;
+}
+
+span.guesses,
+span.lastResult {
+  color: #7dd3fc;
+  font-weight: 700;
+}
+  

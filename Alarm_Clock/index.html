@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alarm App</title>
+  <link rel="stylesheet" href="alarm.css">
+</head>
+<body>
+  <div class="alarm-box">
+    <h2>⏰ Set Your Alarm</h2>
+    <form id="alarmForm">
+      <label for="name">Name:</label>
+      <input type="text" id="name" placeholder="Enter your name" required />
+
+      <label for="delay">Delay (in milliseconds):</label>
+      <input type="number" id="delay" placeholder="E.g. 3000" required min="0" />
+
+      <input type="submit" value="Set Alarm" />
+    </form>
+    <p id="message"></p>
+  </div>
+</body>
+<script src="alarm.js"></script>
+</html>
