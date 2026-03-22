@@ -6,6 +6,7 @@ This repo includes a project hub page plus multiple standalone apps for UI pract
 ## Live Hub
 
 Open the root hub page:
+
 - `index.html`
 
 From there, you can launch each mini project.
