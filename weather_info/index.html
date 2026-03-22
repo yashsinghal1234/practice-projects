@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkyCast Weather</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet">
+</head>
+<body data-weather="default">
+
+    <!-- Illustrated landscape background (day/night per weather) -->
+    <div class="landscape-bg" id="landscapeBg">
+        <!-- Sky -->
+        <div class="ls-sky"></div>
+
+        <!-- Celestial body: sun (day) or moon (night) -->
+        <div class="ls-sun" id="lsSun"></div>
+        <div class="ls-moon" id="lsMoon">
+            <div class="ls-shine-1"></div>
+            <div class="ls-shine-2"></div>
+            <div class="ls-real-moon"><div class="ls-moon-shape"></div></div>
+        </div>
+
+        <!-- Hills (back) -->
+        <div class="ls-hill ls-hill-1"></div>
+        <div class="ls-hill ls-hill-2"></div>
+
+        <!-- Ocean / lake -->
+        <div class="ls-ocean">
+            <div class="ls-reflection"></div>
+            <div class="ls-reflection"></div>
+            <div class="ls-reflection"></div>
+            <div class="ls-shadow-hill ls-sh-1"></div>
+            <div class="ls-shadow-hill ls-sh-2"></div>
+        </div>
+
+        <!-- Hills (front) -->
+        <div class="ls-hill ls-hill-3"></div>
+        <div class="ls-hill ls-hill-4"></div>
+
+        <!-- Trees -->
+        <div class="ls-tree ls-tree-1">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32,0C18.148,0,12,23.188,12,32c0,9.656,6.883,17.734,16,19.594V60c0,2.211,1.789,4,4,4s4-1.789,4-4v-8.406C45.117,49.734,52,41.656,52,32C52,22.891,46.051,0,32,0z"/>
+            </svg>
+        </div>
+        <div class="ls-tree ls-tree-2">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32,0C18.148,0,12,23.188,12,32c0,9.656,6.883,17.734,16,19.594V60c0,2.211,1.789,4,4,4s4-1.789,4-4v-8.406C45.117,49.734,52,41.656,52,32C52,22.891,46.051,0,32,0z"/>
+            </svg>
+        </div>
+        <div class="ls-tree ls-tree-3">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32,0C18.148,0,12,23.188,12,32c0,9.656,6.883,17.734,16,19.594V60c0,2.211,1.789,4,4,4s4-1.789,4-4v-8.406C45.117,49.734,52,41.656,52,32C52,22.891,46.051,0,32,0z"/>
+            </svg>
+        </div>
+
+        <!-- Soft fade-to-white at bottom to blend into content -->
+        <div class="ls-filter"></div>
+    </div>
+
+    <!-- Rain animation overlay (shown only on rain/drizzle/thunderstorm) -->
+    <div class="rain-scene" id="rainScene" aria-hidden="true">
+        <div class="wrapper"><div class="cloud"><div class="cloud_left"></div><div class="cloud_right"></div></div><div class="rain"><div class="drop"></div><div class="drop"></div><div class="drop"></div><div class="drop"></div><div class="drop"></div></div><div class="surface"><div class="hit"></div><div class="hit"></div><div class="hit"></div><div class="hit"></div><div class="hit"></div></div></div>
+        <div class="wrapper"><div class="cloud"><div class="cloud_left"></div><div class="cloud_right"></div></div><div class="rain"><div class="drop"></div><div class="drop"></div><div class="drop"></div><div class="drop"></div><div class="drop"></div></div><div class="surface"><div class="hit"></div><div class="hit"></div><div class="hit"></div><div class="hit"></div><div class="hit"></div></div></div>
+        <div class="wrapper"><div class="cloud"><div class="cloud_left"></div><div class="cloud_right"></div></div><div class="rain"><div class="drop"></div><div class="drop"></div><div class="drop"></div><div class="drop"></div><div class="drop"></div></div><div class="surface"><div class="hit"></div><div class="hit"></div><div class="hit"></div><div class="hit"></div><div class="hit"></div></div></div>
+        <div class="wrapper"><div class="cloud"><div class="cloud_left"></div><div class="cloud_right"></div></div><div class="rain"><div class="drop"></div><div class="drop"></div><div class="drop"></div><div class="drop"></div><div class="drop"></div></div><div class="surface"><div class="hit"></div><div class="hit"></div><div class="hit"></div><div class="hit"></div><div class="hit"></div></div></div>
+        <div class="wrapper"><div class="cloud"><div class="cloud_left"></div><div class="cloud_right"></div></div><div class="rain"><div class="drop"></div><div class="drop"></div><div class="drop"></div><div class="drop"></div><div class="drop"></div></div><div class="surface"><div class="hit"></div><div class="hit"></div><div class="hit"></div><div class="hit"></div><div class="hit"></div></div></div>
+        <div class="wrapper"><div class="cloud"><div class="cloud_left"></div><div class="cloud_right"></div></div><div class="rain"><div class="drop"></div><div class="drop"></div><div class="drop"></div><div class="drop"></div><div class="drop"></div></div><div class="surface"><div class="hit"></div><div class="hit"></div><div class="hit"></div><div class="hit"></div><div class="hit"></div></div></div>
+    </div>
+
+
+    <!-- Cloudy animation overlay (shown only on clouds) -->
+    <div class="cloud-scene" id="cloudScene" aria-hidden="true">
+        <div class="fluffy-cloud fc-1"><div class="fc-body"></div><div class="fc-bump fc-bump1"></div><div class="fc-bump fc-bump2"></div><div class="fc-bump fc-bump3"></div></div>
+        <div class="fluffy-cloud fc-2"><div class="fc-body"></div><div class="fc-bump fc-bump1"></div><div class="fc-bump fc-bump2"></div><div class="fc-bump fc-bump3"></div></div>
+        <div class="fluffy-cloud fc-3"><div class="fc-body"></div><div class="fc-bump fc-bump1"></div><div class="fc-bump fc-bump2"></div></div>
+        <div class="fluffy-cloud fc-4"><div class="fc-body"></div><div class="fc-bump fc-bump1"></div><div class="fc-bump fc-bump2"></div><div class="fc-bump fc-bump3"></div></div>
+        <div class="fluffy-cloud fc-5"><div class="fc-body"></div><div class="fc-bump fc-bump1"></div><div class="fc-bump fc-bump2"></div></div>
+        <div class="fluffy-cloud fc-6"><div class="fc-body"></div><div class="fc-bump fc-bump1"></div><div class="fc-bump fc-bump2"></div><div class="fc-bump fc-bump3"></div></div>
+    </div>
+    <!-- Top bar -->
+    <header class="topbar">
+        <div class="brand">SKYCAST</div>
+        <div class="search-wrap">
+            <input type="text" id="city" placeholder="Search city…" autocomplete="off" />
+            <button id="searchBtn" aria-label="Search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+        </div>
+        <div class="unit-toggle">
+            <span class="unit active" data-unit="C">°C</span>
+            <span class="sep">|</span>
+            <span class="unit" data-unit="F">°F</span>
+        </div>
+    </header>
+
+    <!-- Main weather display -->
+    <main class="stage" id="stage">
+        <div class="stage-left" id="stageLeft">
+            <div class="location-row" id="locationRow"></div>
+            <div class="datetime" id="datetime"></div>
+            <div class="temp-hero" id="tempHero"></div>
+            <div class="feels-desc" id="feelsDesc"></div>
+            <div class="sun-row" id="sunRow"></div>
+        </div>
+        <div class="stage-right" id="stageRight">
+            <div class="details-panel" id="detailsPanel"></div>
+            <div class="hourly-panel" id="hourlyPanel"></div>
+        </div>
+    </main>
+
+    <!-- Forecast strip -->
+    <footer class="forecast-strip" id="forecastStrip"></footer>
+
+    <!-- Landing prompt -->
+    <div class="landing" id="landing">
+        <div class="landing-icon">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="28" r="14" fill="rgba(255,200,80,0.9)"/>
+                <path d="M14 42 Q20 32 32 36 Q44 32 50 42 Q44 52 32 52 Q20 52 14 42Z" fill="rgba(255,255,255,0.2)"/>
+            </svg>
+        </div>
+        <p class="landing-hint">Search a city to see live weather</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
